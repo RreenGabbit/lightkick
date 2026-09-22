@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lightkick</title>
+    <link rel="stylesheet" href="popup.css">
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon-48.png" alt="" width="40" height="40">
+      <div><h1>Lightkick<span>.</span></h1><p>A brighter side of Kick.</p></div>
+    </header>
+    <main>
+      <label class="setting" for="enabled">
+        <span><strong>Light mode</strong><small>Make yourself comfortable.</small></span>
+        <input id="enabled" type="checkbox" role="switch" disabled>
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+      <p id="status" role="status" aria-live="polite">Loading your preference…</p>
+      <p class="playback-note">Always on: highest available stream quality, paused homepage previews, and a Twitch-sized player.</p>
+    </main>
+    <footer><span class="dot" aria-hidden="true"></span> Made for kick.com <span class="version">v1.2.5</span></footer>
+  </body>
+</html>

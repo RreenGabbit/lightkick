@@ -1,0 +1,15 @@
+{
+  "name": "lightkick",
+  "version": "1.2.5",
+  "private": true,
+  "description": "Light mode Chrome extension for Kick",
+  "scripts": {
+    "test": "playwright test",
+    "test:live": "node scripts/check-live.cjs",
+    "test:switch": "node scripts/check-switch.cjs",
+    "package": "python3 scripts/package.py"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0"
+  }
+}

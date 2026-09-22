@@ -1,0 +1,113 @@
+/* Kick's semantic palette. Keep raw brand, media, and image colors intact. */
+:root[data-lightkick="light"] {
+  color-scheme: light !important;
+  --edge-color-surface-bg-lowest: #f5f7f8 !important;
+  --edge-color-surface-bg-default: #ffffff !important;
+  --edge-color-surface-bg-highest: #edf1f3 !important;
+  --edge-color-surface-bg-overlay: #ffffff !important;
+  --edge-color-surface-bg-overlay-highest: #f5f7f8 !important;
+  --edge-color-surface-bg-sunken: #e8edf0 !important;
+  --edge-color-surface-fg-default: #182127 !important;
+  --edge-color-surface-fg-subtle: #52616b !important;
+  --edge-color-surface-fg-brand: #237b14 !important;
+  --edge-color-surface-fg-brand-2: #007b83 !important;
+  --edge-color-surface-fg-nontext: #7c8a93 !important;
+  --edge-color-surface-fg-decorative: #dce3e7 !important;
+  --edge-color-surface-feedback-fg-positive: #287b16 !important;
+  --edge-color-surface-feedback-fg-caution: #906000 !important;
+  --edge-color-surface-feedback-fg-critical: #c12d46 !important;
+  --edge-color-neutral-bg-default: #e5ebee !important;
+  --edge-color-neutral-fg-default: #182127 !important;
+  --edge-color-neutral-fg-subtle: #52616b !important;
+  --edge-color-neutralInverse-bg-default: #182127 !important;
+  --edge-color-neutralInverse-fg-default: #ffffff !important;
+  --edge-color-state-hovered: #1821270a !important;
+  --edge-color-state-pressed: #18212714 !important;
+  --edge-color-state-activated: #237b1414 !important;
+  --edge-focusRing-outline-color-default: #237b14 !important;
+  --edge-gradient-lowest-mid: #f5f7f8cc !important;
+  --edge-gradient-lowest-none: #f5f7f800 !important;
+  --edge-gradient-default-mid: #ffffffcc !important;
+  --edge-gradient-default-none: #ffffff00 !important;
+  --edge-gradient-highest-mid: #edf1f3cc !important;
+  --edge-gradient-highest-none: #edf1f300 !important;
+  --background-color: #f5f7f8 !important;
+  --lk-text: #182127;
+  --lk-muted: #52616b;
+  --lk-green-text: #237b14;
+  --lk-bg-950: #f5f7f8;
+  --lk-bg-900: #ffffff;
+  --lk-bg-850: #edf1f3;
+  --lk-bg-700: #dce3e7;
+  background: #f5f7f8 !important;
+}
+
+:root[data-lightkick="light"] body {
+  background-color: var(--edge-color-surface-bg-lowest) !important;
+  color: var(--edge-color-surface-fg-default) !important;
+}
+
+/* Compatibility for components that still use literal Tailwind colors. */
+:root[data-lightkick="light"] :is(.text-white, .\!text-white, .text-white\!) { color: var(--lk-text) !important; }
+:root[data-lightkick="light"] .hover\:text-white:hover,
+:root[data-lightkick="light"] .data-\[state\=active\]\:text-white[data-state="active"] { color: var(--lk-text) !important; }
+:root[data-lightkick="light"] :is(.text-gray-400, .text-gray-300, .text-\[\#9FA6AD\], .text-kick-asphaltBlack-100, .text-kick-asphaltBlack-150, .text-kick-asphaltBlack-250, .text-kick-asphaltBlack-350) { color: var(--lk-muted) !important; }
+:root[data-lightkick="light"] :is(.text-kick-voltGreen-100, .text-kick-voltGreen-150) { color: var(--lk-green-text) !important; }
+:root[data-lightkick="light"] :is(.bg-kick-asphaltBlack-950, .bg-\[\#0b0e0f\], .bg-\[\#0b0e0f\]\/100) { background-color: var(--lk-bg-950) !important; }
+:root[data-lightkick="light"] :is(.bg-kick-asphaltBlack-900, .bg-\[\#191b1f\]) { background-color: var(--lk-bg-900) !important; }
+:root[data-lightkick="light"] :is(.bg-kick-asphaltBlack-850, .bg-\[\#24272c\]) { background-color: var(--lk-bg-850) !important; }
+:root[data-lightkick="light"] :is(.bg-kick-asphaltBlack-700, .bg-neutral-700, .bg-gray-600\!) { background-color: var(--lk-bg-700) !important; }
+
+:root[data-lightkick="light"] :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]), textarea, [contenteditable="true"]) {
+  color: var(--edge-color-surface-fg-default) !important;
+  caret-color: var(--edge-color-surface-fg-default) !important;
+}
+:root[data-lightkick="light"] :is(input, textarea)::placeholder { color: var(--lk-muted) !important; opacity: 1; }
+:root[data-lightkick="light"] :is(select, option) { color: var(--edge-color-surface-fg-default) !important; background-color: var(--edge-color-surface-bg-default) !important; }
+:root[data-lightkick="light"] ::selection { background-color: #b9ecac; color: #182127; }
+:root[data-lightkick="light"] * { scrollbar-color: #aab6bd #f5f7f8; }
+
+/* Players and overlays need their original contrast. No inversion or media filters. */
+:root[data-lightkick="light"] :is(#video-player, #livestream-player, .video-js, .plyr, [data-player], [data-testid="video-player"], [data-testid="player"], .bg-media-bg-default, .bg-glass-bg-default) {
+  color-scheme: dark !important;
+  --edge-color-surface-bg-lowest: #090b0f !important;
+  --edge-color-surface-bg-default: #181b1f !important;
+  --edge-color-surface-bg-highest: #23272b !important;
+  --edge-color-surface-bg-overlay: #23272b !important;
+  --edge-color-surface-bg-overlay-highest: #181b1f !important;
+  --edge-color-surface-fg-default: #ffffff !important;
+  --edge-color-surface-fg-subtle: #a9adb5 !important;
+  --edge-color-surface-fg-brand: #53fc18 !important;
+  --edge-color-surface-fg-decorative: #ffffff26 !important;
+  --edge-color-neutral-bg-default: #3a3d43 !important;
+  --edge-color-neutral-fg-default: #ffffff !important;
+  --edge-color-neutral-fg-subtle: #b6bbc2 !important;
+  --edge-color-state-hovered: #ffffff0d !important;
+  --edge-color-state-pressed: #ffffff1a !important;
+  --edge-focusRing-outline-color-default: #ffffff !important;
+  --lk-text: #ffffff;
+  --lk-muted: #a9adb5;
+  --lk-green-text: #53fc18;
+  --lk-bg-950: #090b0f;
+  --lk-bg-900: #181b1f;
+  --lk-bg-850: #23272b;
+  --lk-bg-700: #454950;
+  color: #ffffff !important;
+}
+
+/* White labels over thumbnails, dark badges, and destructive buttons stay white. */
+:root[data-lightkick="light"] :is(.bg-black, [class*="bg-black/"], [class*="bg-media-"], [class*="bg-glass-"], .bg-critical-bg-default, .bg-negative-base, .bg-cherry-550),
+:root[data-lightkick="light"] .group\/card .absolute {
+  --lk-text: #ffffff;
+  --lk-muted: #d1d6de;
+  --lk-green-text: #53fc18;
+}
+/* Twitch's channel rail is 240px; Kick's 256px rail is what leaves the player
+   16px narrower (1324x744 instead of 1340x753 at a 1920px window). The player
+   column is flex, so the rail is the only thing to shrink. Below Kick's xl
+   breakpoint the rail is an overlay drawer with its own collapsed width. */
+@media (min-width: 80rem) {
+  :root { --sidebar-expanded-width: 240px !important; }
+}
+/* Playback cleanup also applies when the light theme is disabled. */
+[data-lightkick-dismissed-tooltip] { display: none !important; }
