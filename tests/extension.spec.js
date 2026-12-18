@@ -22,7 +22,7 @@ const fixture = `<!doctype html><html><head><style>
   <aside id="chatroom" class="bg-surface-bg-default"><p class="text-white">Hello chat</p><span id="username" style="color: rgb(180, 40, 80)">Viewer</span><input placeholder="Send a message"><div contenteditable="true">Message</div></aside>
   <div id="video-player"><video></video><button class="text-white">Play</button><div class="bg-surface-bg-default text-surface-fg-default" id="player-settings">Quality</div></div>
   <div id="stream-column" style="width: calc(100vw - var(--sidebar-expanded-width) - 340px)">
-    <div id="stream-frame" data-stream-zoom-target="true" style="--player-side-gap: 2rem; width: calc(100% - var(--player-side-gap)); aspect-ratio: 16 / 9"></div>
+    <div id="stream-frame" data-stream-zoom-target="true" style="--player-side-gap: 2rem; --player-height-limit: calc(100vh - 270px); width: min(calc(100% - var(--player-side-gap)), calc(var(--player-height-limit) * 16 / 9)); max-height: var(--player-height-limit); aspect-ratio: 16 / 9; border-radius: 18px"></div>
   </div>
   <div class="absolute bg-black"><span id="badge" class="text-white">LIVE</span></div>
   <img id="thumbnail" alt="thumbnail" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath fill='red' d='M0 0h10v10H0z'/%3E%3C/svg%3E">
@@ -112,17 +112,24 @@ test("new chat, navigation, and hydration keep the theme", async () => {
   await expect(page.locator("#new-message")).toHaveCSS("color", "rgb(24, 33, 39)");
 });
 
-test("the desktop rail and player match Twitch at 1340x753", async () => {
+test("the player fills the channel column without Kick's inset or rounded corners", async () => {
   // Kick's updated layout uses a 260px rail and a 32px player inset. Removing
   // both at 1920px restores Twitch's 1340x753 player.
   await page.setViewportSize({ width: 1920, height: 1080 });
   await expect(page.locator("#sidebar-wrapper")).toHaveCSS("width", "240px");
   await expect(page.locator("#stream-frame")).toHaveCSS("width", "1340px");
   await expect(page.locator("#stream-frame")).toHaveCSS("height", "753.75px");
+  await expect(page.locator("#stream-frame")).toHaveCSS("border-radius", "0px");
   // Narrower windows use Kick's overlay drawer, which keeps its own width.
+  // The player still fills its column and loses the new rounded corners.
   await page.setViewportSize({ width: 1000, height: 800 });
   await expect(page.locator("#sidebar-wrapper")).toHaveCSS("width", "256px");
-  await expect(page.locator("#stream-frame")).toHaveCSS("width", "372px");
+  await expect(page.locator("#stream-frame")).toHaveCSS("width", "404px");
+  await expect(page.locator("#stream-frame")).toHaveCSS("border-radius", "0px");
+  // Short windows otherwise use Kick's height cap to make the player narrower.
+  await page.setViewportSize({ width: 1000, height: 400 });
+  await expect(page.locator("#stream-frame")).toHaveCSS("width", "404px");
+  await expect(page.locator("#stream-frame")).toHaveCSS("height", "227.25px");
   await page.setViewportSize({ width: 1280, height: 720 });
 });
 

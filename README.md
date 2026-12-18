@@ -8,11 +8,11 @@ There is no 1080p ceiling: available 1440p, 2160p, and higher options are ranked
 
 On the homepage (`/`, including query strings), stream previews are paused and muted, including new carousel previews and attempts by the site to restart them. Leaving the homepage restores the video element's previous mute/autoplay settings; Kick controls when channel playback starts. These two playback features stay active even when the light theme is switched off.
 
-At desktop channel sizes, Kick's 260px left rail is narrowed to Twitch's 240px and Kick's 32px horizontal player inset is removed, so the player is 1340x753 instead of 1288x725 on a 1920px display. Both dimensions follow the window size. Below Kick's `xl` breakpoint the rail is an overlay drawer with its own collapsed width and is left alone. Like the playback features, the sizing stays active when the light theme is switched off.
+Kick's 32px horizontal player inset, rounded player corners, and height-based width cap are removed at every channel size. At desktop channel sizes, Kick's 260px left rail is also narrowed to Twitch's 240px, so the player is 1340x753 instead of 1288x725 on a 1920px display. The player stays a full-width 16:9 surface and the page scrolls beneath it. Below Kick's `xl` breakpoint the rail is an overlay drawer with its own collapsed width and is left alone. Like the playback features, the sizing stays active when the light theme is switched off.
 
 ## Install in Chrome
 
-1. Download `lightkick-v1.2.6.zip` from the [latest release](https://github.com/RreenGabbit/lightkick/releases/latest) and extract it, or use this project folder directly.
+1. Download `lightkick-v1.2.7.zip` from the [latest release](https://github.com/RreenGabbit/lightkick/releases/latest) and extract it, or use this project folder directly.
 2. Open `chrome://extensions` and enable **Developer mode**.
 3. Click **Load unpacked** and select the folder containing `manifest.json`.
 4. Open or refresh [Kick](https://kick.com). Light mode is enabled by default.
@@ -20,7 +20,7 @@ At desktop channel sizes, Kick's 260px left rail is narrowed to Twitch's 240px a
 
 Existing Kick tabs need one refresh after installation or an extension update. Once loaded, the switch applies immediately without refreshing.
 
-To update an unpacked installation, replace the files in the folder Chrome loads (or use this project folder), click **Reload** on Lightkick at `chrome://extensions`, and refresh Kick. The extension card and popup should show **1.2.6**.
+To update an unpacked installation, replace the files in the folder Chrome loads (or use this project folder), click **Reload** on Lightkick at `chrome://extensions`, and refresh Kick. The extension card and popup should show **1.2.7**.
 
 ## How it works
 
