@@ -152,7 +152,7 @@
     let parent = video.parentElement;
     let fallback = parent;
     for (let depth = 0; parent && depth < 4; depth++, parent = parent.parentElement) {
-      if (parent.matches('body, main, #main-container') || parent.querySelector('#chatroom')) break;
+      if (parent.matches('body, main, #main-container') || parent.querySelector('#chatroom, #channel-chatroom')) break;
       if (parent.querySelector(settingsSelector)) return parent;
       if (parent.classList.contains("aspect-video")) fallback = parent;
     }
@@ -183,13 +183,15 @@
     if (document.activeElement === button) button.blur();
   }
 
-  async function clickControl(element, valid, openedOnPress = () => false) {
+  async function clickControl(element, valid, openedOnPress = () => false,
+    skipHover = element.matches(qualitySelector)) {
     if (!valid() || !element.isConnected) return;
     const options = { view: window, bubbles: true, cancelable: true, button: 0, ...mousePosition(element) };
     const pointer = { ...options, pointerId: 1, pointerType: "mouse", isPrimary: true };
     // Hovering a Radix menu item moves keyboard focus to it. A quality option
-    // only needs the press/release/click sequence, so leave chat focus intact.
-    if (!element.matches(qualitySelector)) hover(element, options);
+    // or submenu trigger only needs the press/release/click sequence, so leave
+    // chat focus intact.
+    if (!skipHover) hover(element, options);
     element.dispatchEvent(new PointerEvent("pointerdown", { ...pointer, buttons: 1 }));
     element.dispatchEvent(new MouseEvent("mousedown", { ...options, buttons: 1 }));
     await delay(30);
@@ -263,16 +265,47 @@
       .sort((a, b) => b.score[0] - a.score[0] || b.score[1] - a.score[1]);
   }
 
+  function qualitySubmenuTrigger(menu) {
+    const items = [...menu.querySelectorAll('[role="menuitem"]')].filter(visible);
+    // Kick's current Settings menu puts quality behind a submenu item whose
+    // value can include the current quality ("Quality720p60"). Prefer that
+    // recognizable label, then fall back to the right-chevron affordance.
+    return items.find(item => /quality/i.test(item.textContent)) ||
+      items.find(item => item.querySelector('svg[data-ds-icon="ChevronRight"]') &&
+        !/^back\b/i.test(item.textContent.trim()));
+  }
+
   async function openMenu(button, player, valid, signal) {
     if (!valid()) return null;
-    await clickControl(button, valid, () => menuFor(button, player) || button.getAttribute("aria-expanded") === "true");
+    if (!menuFor(button, player)) {
+      await clickControl(button, valid,
+        () => menuFor(button, player) || button.getAttribute("aria-expanded") === "true");
+    }
     if (!valid()) return null;
-    return waitForDOM(() => {
+    let menu = await waitForDOM(() => {
       if (!valid()) return null;
       const menu = menuFor(button, player);
       if (menu) ownedMenu = menu;
-      return menu?.querySelector(qualitySelector) ? menu : null;
+      if (!menu) return null;
+      return menu.querySelector(qualitySelector) || qualitySubmenuTrigger(menu) ? menu : null;
     }, signal);
+    if (!valid() || !menu || menu.querySelector(qualitySelector)) return menu;
+
+    // Kick's updated Settings menu opens a Quality submenu in the same popup
+    // rather than rendering radio options at the top level.
+    const qualityItem = qualitySubmenuTrigger(menu);
+    if (!qualityItem) return null;
+    await clickControl(qualityItem, valid,
+      () => Boolean(menuFor(button, player)?.querySelector(qualitySelector)), true);
+    if (!valid()) return null;
+    menu = await waitForDOM(() => {
+      if (!valid()) return null;
+      const current = menuFor(button, player);
+      if (!current) return null;
+      ownedMenu = current;
+      return current.querySelector(qualitySelector) ? current : null;
+    }, signal);
+    return menu;
   }
 
   async function selectHighest(player, video, state) {

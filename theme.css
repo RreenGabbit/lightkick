@@ -102,12 +102,13 @@
   --lk-muted: #d1d6de;
   --lk-green-text: #53fc18;
 }
-/* Twitch's channel rail is 240px; Kick's 256px rail is what leaves the player
-   16px narrower (1324x744 instead of 1340x753 at a 1920px window). The player
-   column is flex, so the rail is the only thing to shrink. Below Kick's xl
-   breakpoint the rail is an overlay drawer with its own collapsed width. */
+/* Match Twitch's 240px channel rail and 1340x753 player at 1920px. Kick's new
+   desktop layout uses a wider rail plus 32px of horizontal player inset, which
+   otherwise leaves the player at 1288x725. Below Kick's xl breakpoint the rail
+   is an overlay drawer, so leave that layout alone. */
 @media (min-width: 80rem) {
   :root { --sidebar-expanded-width: 240px !important; }
+  [data-stream-zoom-target="true"] { --player-side-gap: 0px !important; }
 }
 /* Playback cleanup also applies when the light theme is disabled. */
 [data-lightkick-dismissed-tooltip] { display: none !important; }

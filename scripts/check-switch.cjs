@@ -39,7 +39,10 @@ async function main() {
     let target;
     for (const href of links.filter(href => !['/browse', '/following', channel.pathname].includes(href))) {
       const live = await page.evaluate(async href => {
-        try { return Boolean((await (await fetch('/api/v2/channels' + href)).json()).livestream); }
+        try {
+          const livestream = (await (await fetch('/api/v2/channels' + href)).json()).livestream;
+          return Boolean(livestream && !livestream.is_mature);
+        }
         catch { return false; }
       }, href);
       if (live) { target = href; break; }
@@ -65,6 +68,13 @@ async function main() {
     await expect(page.getByRole('tooltip')).toHaveCount(0);
     await video.dispatchEvent('mousemove');
     await video.locator('..').locator('button:has(svg[data-ds-icon="Settings"])').click();
+    const qualitySubmenu = page.locator(
+      '[role="menu"] [role="menuitem"]:has(svg[data-ds-icon="ChevronRight"])'
+    ).first();
+    if (await qualitySubmenu.count()) {
+      await qualitySubmenu.click();
+      await page.getByRole('menuitemradio').first().waitFor({ state: 'visible' });
+    }
     const choices = await page.getByRole('menuitemradio').evaluateAll(items => items.map(item => ({
       label: item.textContent.trim(), selected: item.getAttribute('aria-checked') === 'true',
       disabled: item.hasAttribute('data-disabled') || item.getAttribute('aria-disabled') === 'true',

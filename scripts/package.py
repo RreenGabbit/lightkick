@@ -1,9 +1,11 @@
 """Package only the files Chrome needs; no dependencies or build step required."""
+import json
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 root = Path(__file__).resolve().parent.parent
-output = root / "dist" / "lightkick.zip"
+version = json.loads((root / "manifest.json").read_text(encoding="utf-8"))["version"]
+output = root / "dist" / f"lightkick-v{version}.zip"
 output.parent.mkdir(exist_ok=True)
 files = ["manifest.json", "content.js", "playback.js", "theme.css", "popup.html", "popup.css", "popup.js"]
 with ZipFile(output, "w", ZIP_DEFLATED) as archive:

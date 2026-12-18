@@ -292,6 +292,117 @@ for (const stateMode of ['class', 'data']) {
   });
 }
 
+test("navigates Kick's nested Quality menu and verifies after an ignored choice", async () => {
+  const page = await context.newPage();
+  await page.addInitScript(() => {
+    window.ignoreSelections = 1;
+    window.submenuOpenCount = 0;
+    window.setupPlayer = () => {
+      const trigger = document.getElementById('quality-trigger');
+      trigger.removeEventListener('pointerdown', openMenu);
+      const chat = document.createElement('input');
+      chat.id = 'nested-chat';
+      document.body.append(chat);
+      chat.focus();
+
+      let menu;
+      const close = () => {
+        menu?.remove();
+        menu = undefined;
+        trigger.setAttribute('aria-expanded', 'false');
+      };
+      const addText = (parent, tag, text) => {
+        const element = document.createElement(tag);
+        element.textContent = text;
+        parent.append(element);
+        return element;
+      };
+      const showSettings = () => {
+        menu.replaceChildren();
+        const quality = document.createElement('div');
+        quality.setAttribute('role', 'menuitem');
+        quality.tabIndex = -1;
+        addText(quality, 'span', 'Quality');
+        const value = document.createElement('span');
+        addText(value, 'span', window.selection);
+        const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        chevron.dataset.dsIcon = 'ChevronRight';
+        value.append(chevron);
+        quality.append(value);
+        quality.addEventListener('click', showQualities);
+        menu.append(quality);
+
+        const ambient = document.createElement('div');
+        ambient.setAttribute('role', 'menuitemcheckbox');
+        ambient.setAttribute('aria-checked', 'true');
+        ambient.textContent = 'Ambient mode';
+        menu.append(ambient);
+      };
+      const showQualities = () => {
+        window.submenuOpenCount++;
+        menu.replaceChildren();
+        const back = document.createElement('div');
+        back.setAttribute('role', 'menuitem');
+        back.textContent = 'BackQuality';
+        menu.append(back);
+        for (const { label, locked } of [
+          { label: 'Auto' },
+          { label: '1080p60', locked: true },
+          { label: '720p60' },
+          { label: '480p' },
+        ]) {
+          const item = document.createElement('div');
+          item.setAttribute('role', 'menuitemradio');
+          item.setAttribute('aria-checked', String(window.selection === label));
+          addText(item, 'span', label);
+          if (locked) {
+            const badge = document.createElement('div');
+            badge.textContent = 'Login required';
+            item.append(badge);
+          }
+          item.addEventListener('click', () => {
+            if (window.ignoreSelections > 0) {
+              window.ignoreSelections--;
+              close();
+              return;
+            }
+            window.selection = label;
+            sessionStorage.setItem('stream_quality', label === 'Auto' ? '0' : String(parseInt(label)));
+            close();
+          });
+          menu.append(item);
+        }
+      };
+
+      trigger.addEventListener('pointerdown', () => {
+        if (trigger.getAttribute('aria-expanded') === 'true') {
+          close();
+          return;
+        }
+        window.openCount++;
+        trigger.setAttribute('aria-expanded', 'true');
+        menu = document.createElement('div');
+        menu.id = 'qualities';
+        menu.setAttribute('role', 'menu');
+        menu.setAttribute('aria-labelledby', trigger.id);
+        menu.dataset.state = 'open';
+        menu.addEventListener('keydown', event => {
+          if (event.key === 'Escape') close();
+        });
+        document.body.append(menu);
+        showSettings();
+      });
+    };
+  });
+  await page.goto("https://kick.com/channel");
+  await expect.poll(() => page.evaluate(() => window.selection)).toBe("720p60");
+  await expect(page.locator('[role="menu"]')).toHaveCount(0);
+  expect(await page.evaluate(() => window.ignoreSelections)).toBe(0);
+  expect(await page.evaluate(() => window.submenuOpenCount)).toBe(3);
+  await expect(page.locator('#nested-chat')).toBeFocused();
+  await page.close();
+});
+
 test("abandons a pending control reveal when navigating to another stream", async () => {
   const page = await context.newPage();
   await page.addInitScript(() => { window.setupPlayer = () => {

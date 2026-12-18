@@ -49,6 +49,13 @@ async function main() {
     await page.waitForTimeout(1500);
     await video.dispatchEvent("mousemove");
     await video.locator("..").locator('button[aria-haspopup="menu"]:has(svg[data-ds-icon="Settings"])').click();
+    const qualitySubmenu = page.locator(
+      '[role="menu"] [role="menuitem"]:has(svg[data-ds-icon="ChevronRight"])'
+    ).first();
+    if (await qualitySubmenu.count()) {
+      await qualitySubmenu.click();
+      await page.getByRole("menuitemradio").first().waitFor({ state: "visible" });
+    }
     const choices = await page.getByRole("menuitemradio").evaluateAll(items => items.map(item => ({
       label: item.textContent.trim(), selected: item.getAttribute("aria-checked") === "true",
       disabled: item.hasAttribute("data-disabled") || item.getAttribute("aria-disabled") === "true",
