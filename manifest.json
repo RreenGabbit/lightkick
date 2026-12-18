@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Lightkick — Light mode for Kick",
-  "version": "1.2.7",
+  "version": "1.2.8",
   "minimum_chrome_version": "105",
   "description": "Light mode for Kick, automatic highest available stream quality, and paused, muted homepage previews.",
   "permissions": ["storage"],

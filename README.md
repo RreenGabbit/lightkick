@@ -12,7 +12,7 @@ Kick's 32px horizontal player inset, rounded player corners, and height-based wi
 
 ## Install in Chrome
 
-1. Download `lightkick-v1.2.7.zip` from the [latest release](https://github.com/RreenGabbit/lightkick/releases/latest) and extract it, or use this project folder directly.
+1. Download `lightkick-v1.2.8.zip` from the [latest release](https://github.com/RreenGabbit/lightkick/releases/latest) and extract it, or use this project folder directly.
 2. Open `chrome://extensions` and enable **Developer mode**.
 3. Click **Load unpacked** and select the folder containing `manifest.json`.
 4. Open or refresh [Kick](https://kick.com). Light mode is enabled by default.
@@ -20,7 +20,7 @@ Kick's 32px horizontal player inset, rounded player corners, and height-based wi
 
 Existing Kick tabs need one refresh after installation or an extension update. Once loaded, the switch applies immediately without refreshing.
 
-To update an unpacked installation, replace the files in the folder Chrome loads (or use this project folder), click **Reload** on Lightkick at `chrome://extensions`, and refresh Kick. The extension card and popup should show **1.2.7**.
+To update an unpacked installation, replace the files in the folder Chrome loads (or use this project folder), click **Reload** on Lightkick at `chrome://extensions`, and refresh Kick. The extension card and popup should show **1.2.8**.
 
 ## How it works
 

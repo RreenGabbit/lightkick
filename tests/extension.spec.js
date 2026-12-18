@@ -22,7 +22,11 @@ const fixture = `<!doctype html><html><head><style>
   <aside id="chatroom" class="bg-surface-bg-default"><p class="text-white">Hello chat</p><span id="username" style="color: rgb(180, 40, 80)">Viewer</span><input placeholder="Send a message"><div contenteditable="true">Message</div></aside>
   <div id="video-player"><video></video><button class="text-white">Play</button><div class="bg-surface-bg-default text-surface-fg-default" id="player-settings">Quality</div></div>
   <div id="stream-column" style="width: calc(100vw - var(--sidebar-expanded-width) - 340px)">
-    <div id="stream-frame" data-stream-zoom-target="true" style="--player-side-gap: 2rem; --player-height-limit: calc(100vh - 270px); width: min(calc(100% - var(--player-side-gap)), calc(var(--player-height-limit) * 16 / 9)); max-height: var(--player-height-limit); aspect-ratio: 16 / 9; border-radius: 18px"></div>
+    <div id="stream-frame" data-stream-zoom-target="true" style="--player-side-gap: 2rem; --player-height-limit: calc(100vh - 270px); width: min(calc(100% - var(--player-side-gap)), calc(var(--player-height-limit) * 16 / 9)); max-height: var(--player-height-limit); aspect-ratio: 16 / 9; border-radius: 18px">
+      <div data-controls-bar="true" style="color: rgb(24, 33, 39)">
+        <div><span id="stream-uptime" class="text-xs font-bold tabular-nums px-2">01:42:59</span></div>
+      </div>
+    </div>
   </div>
   <div class="absolute bg-black"><span id="badge" class="text-white">LIVE</span></div>
   <img id="thumbnail" alt="thumbnail" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath fill='red' d='M0 0h10v10H0z'/%3E%3C/svg%3E">
@@ -74,6 +78,7 @@ test("light surfaces and readable text preserve brand, player, images, and user 
   await expect(page.locator("#video-player button")).toHaveCSS("color", "rgb(255, 255, 255)");
   await expect(page.locator("#player-settings")).toHaveCSS("background-color", "rgb(24, 27, 31)");
   await expect(page.locator("#player-settings")).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(page.locator("#stream-uptime")).toHaveCSS("color", "rgb(255, 255, 255)");
   await expect(page.locator("#badge")).toHaveCSS("color", "rgb(255, 255, 255)");
   for (const selector of ["html", "body", "video", "img"]) await expect(page.locator(selector)).toHaveCSS("filter", "none");
 });

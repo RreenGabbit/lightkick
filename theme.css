@@ -95,6 +95,11 @@
   color: #ffffff !important;
 }
 
+/* Keep the live elapsed-time counter white with the player's other controls. */
+[data-stream-zoom-target="true"] [data-controls-bar="true"] > div > span.tabular-nums {
+  color: #ffffff !important;
+}
+
 /* White labels over thumbnails, dark badges, and destructive buttons stay white. */
 :root[data-lightkick="light"] :is(.bg-black, [class*="bg-black/"], [class*="bg-media-"], [class*="bg-glass-"], .bg-critical-bg-default, .bg-negative-base, .bg-cherry-550),
 :root[data-lightkick="light"] .group\/card .absolute {
